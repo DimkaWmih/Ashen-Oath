@@ -1,0 +1,32 @@
+:root{--ui-ink:#0b0909;--ui-gold:#bd925c;--ui-red:#8e211d}
+html,body{min-height:100%;background:#090808}
+body{background:radial-gradient(circle at 56% 2%,rgba(154,28,30,.32) 0 4%,transparent 15%),radial-gradient(ellipse at 65% 0%,rgba(93,39,35,.28),transparent 42%),linear-gradient(115deg,#090808,#1b1514 52%,#090808);color:#e7d8c2}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:linear-gradient(90deg,#080606 0%,transparent 40%,#080606 100%),url("assets/dungeons/nameless_crypt.png");background-size:cover;background-position:center}
+.app{width:min(100%,1600px);max-width:1600px;margin:0 auto;padding:12px 16px 18px;display:grid;grid-template-columns:245px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:12px;align-items:start}
+.app>header.brand{grid-column:1;grid-row:1;position:relative;text-align:center;padding:13px 10px 12px;margin:0;border:1px solid #79552f;border-radius:8px;background:linear-gradient(145deg,#1d1714f5,#0d0b0bf5);box-shadow:inset 0 0 0 2px #30231a,0 8px 25px #0009}
+.brand-mark{position:absolute;right:15px;top:8px;color:#a52c25;font-size:31px}
+.brand .kicker{font-size:10px;letter-spacing:2px}.brand h1{font-size:clamp(23px,2.4vw,31px);letter-spacing:1px;margin:6px 0;color:#ead6b6;text-shadow:0 2px 8px #000}.brand .subtitle{font-size:13px;color:#c3a47e}
+.resource-hud{grid-column:2;grid-row:1;display:flex;justify-content:flex-end;align-items:center;gap:10px;min-height:75px;padding:8px 12px;border:1px solid #64492f;border-radius:8px;background:linear-gradient(90deg,#100d0de8,#211714ed);box-shadow:inset 0 0 0 2px #241a15,0 8px 25px #0008}
+.resource{min-width:120px;padding:7px 14px;display:grid;grid-template-columns:25px 1fr;align-items:center;column-gap:8px;background:linear-gradient(#211a16,#0d0a09);border:1px solid #785a39;border-radius:4px;text-align:left;box-shadow:inset 0 0 10px #000}
+.resource span{grid-row:1/3;color:#d49b50;font-size:23px}.resource small{font:10px Arial,sans-serif;letter-spacing:1px;color:#a99780;text-transform:uppercase}.resource b{font-size:20px;color:#f0d7ae}
+#gameScreen{display:contents}
+.tabs{grid-column:1;grid-row:2;position:sticky;top:12px;align-self:start;max-height:calc(100vh - 150px);overflow-y:auto;display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;padding:10px;background:linear-gradient(145deg,#1b1513f5,#0b0909f7);border:1px solid #765331;border-radius:8px;box-shadow:inset 0 0 0 2px #2c2018,0 10px 30px #0009}
+.nav-caption{padding:9px 9px 4px;color:#9e8059;font:9px Arial,sans-serif;letter-spacing:2px}
+.tabs button{flex:0 0 auto;width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:9px 11px;min-height:42px;border:1px solid transparent;border-radius:3px;background:linear-gradient(90deg,#211917,#100e0e);color:#d8c6ae;font:18px 'Cormorant Garamond',Georgia,serif;letter-spacing:0}
+.tabs button i{width:25px;flex:0 0 25px;text-align:center;color:#c49a66;font-style:normal;font-size:21px}
+.tabs button:hover{border-color:#9c6c3e;background:#38221b}.tabs button.active{border-color:#c04a30;background:linear-gradient(90deg,#8c211c,#3a100f 75%,#160d0d);box-shadow:0 0 14px #9d241f66;color:#fff0d9}.tabs button.active i{color:#f0c58a}
+#gameScreen>section{grid-column:2;grid-row:2;min-width:0;max-width:1200px;width:100%;margin:0 auto}
+.panel{background:linear-gradient(145deg,rgba(31,23,20,.96),rgba(10,9,9,.96));border:1px solid #765331;border-radius:4px;padding:17px;margin:0 0 12px;box-shadow:inset 0 0 0 2px #211813,0 8px 25px #0008;position:relative}
+.panel:before{content:"";position:absolute;inset:4px;border:1px solid rgba(151,108,62,.25);pointer-events:none}
+h2{font-size:23px;color:#e0bd88}h3{font-size:18px;color:#d9bd94}
+button{border-radius:3px;border-color:#8b653e;background:linear-gradient(#39281e,#17100e);color:#ead9c2}button:hover{border-color:#d19a5a;filter:brightness(1.12)}
+.action{background:linear-gradient(#67221d,#210e0d);border-color:#b17b49;color:#f0dcc1}
+.stat{border-radius:3px;border-color:#59432e;background:#100d0c}.bar{border-radius:0;border-color:#765331;height:11px}.pill{border-radius:2px;border-color:#8b653e}
+.player-hud{grid-column:1/3;grid-row:3;display:grid;grid-template-columns:78px minmax(190px,1fr) minmax(200px,auto);gap:14px;align-items:center;padding:10px 14px;border:1px solid #765331;border-radius:6px;background:linear-gradient(90deg,#17110fef,#0b0909f5);box-shadow:inset 0 0 0 2px #2a1e17,0 8px 25px #0009;text-align:left}
+.player-hud>img{width:70px;height:76px;object-fit:cover;object-position:center 20%;border:2px solid #8a633c;border-radius:3px}
+.player-meta strong{display:block;color:#e8d4b5;font-size:21px;font-weight:600}.player-meta small{display:block;color:#a99780;font-size:12px}
+.hud-bar{height:9px;border:1px solid #765331;background:#0b0909;margin:5px 0 2px}.hud-bar span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#7f1e1b,#c74635)}.hud-bar.stamina span{background:linear-gradient(90deg,#35573c,#8ba46c)}
+.hud-shortcuts{display:flex;gap:6px;justify-content:flex-end}.hud-shortcuts button{font-size:13px;padding:8px 12px;min-height:36px}
+#createScreen{grid-column:1/3;grid-row:2;max-width:850px;width:100%;justify-self:center}#createScreen .panel{padding:22px}
+@media(max-width:850px){.app{grid-template-columns:1fr;grid-template-rows:auto auto auto minmax(0,1fr) auto;padding:8px;gap:8px}.app>header.brand{grid-column:1;grid-row:1}.resource-hud{grid-column:1;grid-row:2;justify-content:center;min-height:58px}.resource{min-width:0;flex:1;padding:5px 8px}.resource b{font-size:17px}.tabs{grid-column:1;grid-row:3;position:sticky;top:0;z-index:8;max-height:none;overflow-x:auto;overflow-y:hidden;flex-direction:row;flex-wrap:nowrap;gap:4px;padding:6px}.nav-caption{display:none}.tabs button{width:auto;min-width:max-content;padding:8px 11px;font-size:15px}.tabs button i{width:auto;flex-basis:auto}#gameScreen>section{grid-column:1;grid-row:4}.player-hud{grid-column:1;grid-row:5;grid-template-columns:55px 1fr;position:sticky;bottom:0;z-index:7;padding:8px}.player-hud>img{width:50px;height:58px}.hud-shortcuts{grid-column:1/3;justify-content:stretch}.hud-shortcuts button{flex:1}#createScreen{grid-column:1;grid-row:3}}
+@media(max-width:520px){.brand h1{font-size:25px}.resource-hud{gap:5px}.resource span{font-size:18px}.resource small{font-size:8px}.tabs button{font-size:14px;padding:8px}.tabs button i{font-size:17px}.panel{padding:13px}.player-meta strong{font-size:18px}}
