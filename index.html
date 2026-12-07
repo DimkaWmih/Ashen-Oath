@@ -397,9 +397,20 @@ footer{text-align:center;color:#71695f;font:10px Arial,sans-serif;padding:16px}
  #gameScreen>.tabs button{min-height:36px!important;font-size:10px!important}
 }
 
+
+/* Particles.js ash, ember and blood-moon atmosphere */
+#ashParticles{
+ position:fixed;inset:0;width:100%;height:100%;
+ z-index:8;pointer-events:none;opacity:.72;overflow:hidden;
+}
+#ashParticles canvas{display:block;width:100%!important;height:100%!important}
+@media(max-width:760px){#ashParticles{opacity:.52}}
+@media(prefers-reduced-motion:reduce){#ashParticles{display:none!important}}
+
 </style>
 </head>
 <body>
+<div id="ashParticles" aria-hidden="true"></div>
 <div class="app">
 <header><div class="kicker">Хроники угасающего мира</div><h1>ПЕПЕЛЬНАЯ КЛЯТВА</h1><div class="subtitle">Там, где солнце стало чёрным, клятвы пережили королей</div></header>
 <div id="createScreen">
@@ -2711,4 +2722,37 @@ let saved=null;try{saved=localStorage.getItem('ashen_oath_save')}catch(e){}if(sa
 })();
 
 </script>
+
+<!-- particles.js atmospheric layer: drifting ash and warm embers -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script>
+(function(){
+ function startAshParticles(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(typeof window.particlesJS!=='function')return;
+  var host=document.getElementById('ashParticles');
+  if(!host||host.dataset.ready==='1')return;
+  host.dataset.ready='1';
+  window.particlesJS('ashParticles',{
+   particles:{
+    number:{value:46,density:{enable:true,value_area:950}},
+    color:{value:['#8f2424','#c44b32','#d69a58','#e8a65a']},
+    shape:{type:'circle'},
+    opacity:{value:0.48,random:true,anim:{enable:true,speed:0.35,opacity_min:0.12,sync:false}},
+    size:{value:2.4,random:true,anim:{enable:true,speed:1.2,size_min:0.5,sync:false}},
+    line_linked:{enable:false},
+    move:{enable:true,speed:0.65,direction:'top',random:true,straight:false,out_mode:'out',bounce:false,attract:{enable:false}}
+   },
+   interactivity:{detect_on:'window',events:{onhover:{enable:false,mode:'repulse'},onclick:{enable:false,mode:'push'},resize:true}},
+   retina_detect:true
+  });
+  var canvas=host.querySelector('canvas');
+  if(canvas){canvas.setAttribute('aria-hidden','true');canvas.style.pointerEvents='none';}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startAshParticles);
+ else startAshParticles();
+ window.addEventListener('load',startAshParticles,{once:true});
+})();
+</script>
+
 </body></html>
