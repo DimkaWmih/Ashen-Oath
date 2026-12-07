@@ -279,6 +279,124 @@ footer{text-align:center;color:#71695f;font:10px Arial,sans-serif;padding:16px}
  #gameScreen>.tabs{grid-template-columns:repeat(8,minmax(0,1fr))!important}
 }
 
+
+/* Final layout correction: transparent navigation and centered active panel */
+#gameScreen{
+ position:relative!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ gap:12px!important;
+ min-height:calc(100vh - 20px)!important;
+}
+#gameScreen>.tabs{
+ order:3!important;
+ position:sticky!important;
+ top:auto!important;
+ bottom:0!important;
+ left:auto!important;
+ right:auto!important;
+ width:min(100%,1080px)!important;
+ height:auto!important;
+ margin:12px auto 0!important;
+ padding:4px 2px!important;
+ display:grid!important;
+ grid-template-columns:repeat(8,minmax(0,1fr))!important;
+ gap:5px!important;
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+}
+#gameScreen>.tabs:before{display:none!important}
+#gameScreen>.tabs button{
+ min-height:40px!important;
+ padding:6px 3px!important;
+ background:transparent!important;
+ border:1px solid transparent!important;
+ box-shadow:none!important;
+ color:#f0dfc7!important;
+ text-shadow:0 2px 5px #000,0 0 8px #000!important;
+}
+#gameScreen>.tabs button:hover{
+ background:rgba(20,12,9,.18)!important;
+ border-color:rgba(202,157,103,.42)!important;
+}
+#gameScreen>.tabs button.active{
+ background:rgba(105,23,19,.58)!important;
+ border:1px solid rgba(211,91,62,.85)!important;
+ box-shadow:0 0 12px rgba(159,39,29,.28)!important;
+}
+#characterSubmenu{
+ order:2!important;
+ position:relative!important;
+ inset:auto!important;
+ width:min(100%,900px)!important;
+ margin:0 auto!important;
+ padding:7px 8px!important;
+ background:transparent!important;
+ border:1px solid rgba(169,127,83,.25)!important;
+ box-shadow:none!important;
+}
+#characterSubmenu .character-submenu-title{
+ color:#e4c69c!important;
+ text-shadow:0 2px 5px #000!important;
+}
+#characterSubmenu .character-submenu-buttons{gap:5px!important}
+#characterSubmenu .character-submenu-buttons button{
+ background:transparent!important;
+ border:1px solid rgba(166,125,83,.3)!important;
+ box-shadow:none!important;
+ color:#ead8bf!important;
+ text-shadow:0 2px 4px #000!important;
+}
+#characterSubmenu .character-submenu-buttons button:hover{
+ background:rgba(35,21,15,.2)!important;
+ border-color:rgba(218,169,112,.65)!important;
+}
+#characterSubmenu .character-submenu-buttons button.active{
+ background:rgba(126,29,23,.55)!important;
+ border-color:#c96b48!important;
+ color:#fff0d9!important;
+}
+#gameScreen>section{
+ order:1!important;
+ position:relative!important;
+ inset:auto!important;
+ float:none!important;
+ width:min(100%,760px)!important;
+ max-width:760px!important;
+ height:auto!important;
+ max-height:none!important;
+ min-height:0!important;
+ margin:clamp(12px,4vh,44px) auto 0!important;
+ padding:0!important;
+ overflow:visible!important;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ align-self:center!important;
+}
+#gameScreen>section .panel{
+ width:100%!important;
+ max-width:100%!important;
+ margin:0 auto!important;
+ box-sizing:border-box!important;
+ background:rgba(12,9,8,.90)!important;
+ border:1px solid rgba(173,127,80,.72)!important;
+ box-shadow:0 12px 40px rgba(0,0,0,.58),inset 0 0 0 1px rgba(67,45,31,.6)!important;
+}
+@media(max-width:760px){
+ #gameScreen{gap:8px!important;padding:8px!important}
+ #gameScreen>section{width:min(100%,620px)!important;margin:12px auto 0!important}
+ #characterSubmenu{width:100%!important}
+ #characterSubmenu .character-submenu-buttons{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #characterSubmenu .character-submenu-buttons button{min-width:0!important;flex:auto!important;padding:6px 3px!important;font-size:10px!important}
+ #gameScreen>.tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important}
+ #gameScreen>.tabs button{min-height:36px!important;font-size:10px!important}
+}
+
 </style>
 </head>
 <body>
