@@ -29,7 +29,7 @@
    const width=(id,source)=>{const el=get(id),src=get(source);if(el&&src)el.style.width=src.style.width||'100%'};
    set('uiCoins',text('coins'));
    const inventoryText=get('inventoryList')?.innerText||'';
-   const crystal=inventoryText.match(/Кристалл угольного сердца[^\\n]*?(?:×|x)\\s*(\\d+)/i);
+   const crystal=inventoryText.match(/Кристалл угольного сердца[^\n]*?(?:×|x)\s*(\d+)/i);
    set('uiCrystals',crystal?crystal[1]:'0');
    set('uiEssence',text('essText'));set('uiHeroName',text('heroTitle'));set('uiHeroLevel','Уровень '+text('level'));
    width('uiHpBar','hpBar');width('uiStBar','stBar');
