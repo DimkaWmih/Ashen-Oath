@@ -178,6 +178,107 @@ footer{text-align:center;color:#71695f;font:10px Arial,sans-serif;padding:16px}
 .character-submenu-buttons{display:flex;flex-wrap:wrap;gap:6px}
 .character-submenu-buttons button{flex:1 1 105px;min-height:36px;padding:7px 10px;font:12px Arial,sans-serif;border:1px solid #493a2b;background:#171210;color:#cdbb9f;border-radius:4px}
 .character-submenu-buttons button.active{border-color:var(--gold);background:#3a2d20;color:#f0d7ae}
+
+/* UX layout: centered content with compact bottom navigation */
+#gameScreen{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ gap:14px!important;
+ min-height:calc(100vh - 24px);
+ padding:clamp(10px,2vw,24px)!important;
+}
+#gameScreen>section{
+ order:1!important;
+ position:relative!important;
+ inset:auto!important;
+ width:min(100%,980px)!important;
+ max-width:980px!important;
+ height:auto!important;
+ max-height:none!important;
+ min-height:0!important;
+ margin:0 auto!important;
+ overflow:visible!important;
+ padding:0!important;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+#characterSubmenu{
+ order:2!important;
+ position:relative!important;
+ inset:auto!important;
+ width:min(100%,980px)!important;
+ min-height:0!important;
+ margin:0 auto!important;
+ padding:9px 12px!important;
+}
+#gameScreen>.tabs{
+ order:3!important;
+ position:sticky!important;
+ inset:auto!important;
+ left:auto!important;
+ right:auto!important;
+ bottom:0!important;
+ z-index:30!important;
+ width:min(100%,980px)!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ margin:4px auto 0!important;
+ padding:8px!important;
+ display:grid!important;
+ grid-template-columns:repeat(8,minmax(0,1fr))!important;
+ grid-template-rows:auto!important;
+ gap:6px!important;
+ overflow:visible!important;
+ background:linear-gradient(180deg,rgba(24,16,13,.96),rgba(8,7,7,.98))!important;
+ border:1px solid #795638!important;
+ border-radius:8px!important;
+ box-shadow:0 -5px 22px #0009,inset 0 0 0 1px #2c2018!important;
+}
+#gameScreen>.tabs:before{display:none!important}
+#gameScreen>.tabs button{
+ width:100%!important;
+ min-width:0!important;
+ min-height:42px!important;
+ height:auto!important;
+ padding:7px 4px!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ text-align:center!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere!important;
+ font-size:clamp(10px,1vw,14px)!important;
+ line-height:1.15!important;
+ border:1px solid #59422e!important;
+ border-radius:5px!important;
+ background:linear-gradient(#211813,#100c0b)!important;
+}
+#gameScreen>.tabs button.active{
+ border-color:#c64c35!important;
+ background:linear-gradient(#76231e,#32110f)!important;
+ box-shadow:0 0 12px #a92c2255!important;
+}
+#gameScreen .panel{width:100%;box-sizing:border-box}
+#gameScreen>section .panel{background:linear-gradient(145deg,rgba(31,23,20,.97),rgba(10,9,9,.97))!important}
+@media(max-width:760px){
+ #gameScreen{gap:9px!important;padding:8px!important;min-height:calc(100dvh - 16px)}
+ #gameScreen>.tabs{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:4px!important;
+  padding:6px!important;
+ }
+ #gameScreen>.tabs button{min-height:38px!important;font-size:11px!important;padding:6px 3px!important}
+ #characterSubmenu{width:100%!important}
+ #characterSubmenu .character-submenu-buttons{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #characterSubmenu .character-submenu-buttons button{min-width:0!important;flex:auto!important;font-size:10px!important;padding:6px 3px!important}
+}
+@media(min-width:761px){
+ #gameScreen>.tabs{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+}
+
 </style>
 </head>
 <body>
