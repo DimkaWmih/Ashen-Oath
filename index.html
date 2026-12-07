@@ -156,6 +156,22 @@ footer{text-align:center;color:#71695f;font:10px Arial,sans-serif;padding:16px}
 
 .telegram-mini-app body{min-height:100dvh}
 .telegram-mini-app .app{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}
+
+/* Procedural turn-based grid levels */
+#tab-grid .ao-grid-status{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;color:#cbb99f;font-size:13px}
+#tab-grid .ao-grid-status span{padding:6px 10px;background:#100d0c;border:1px solid #55402c;border-radius:4px}
+.ao-grid-board{--tile:clamp(22px,4.2vw,42px);display:grid;grid-template-columns:repeat(15,var(--tile));grid-template-rows:repeat(11,var(--tile));gap:2px;justify-content:center;padding:10px;background:#080707;border:1px solid #715033;max-width:100%;overflow:auto}
+.ao-tile{width:var(--tile);height:var(--tile);display:grid;place-items:center;border:1px solid #28211b;background:#24201b;color:#9e907b;font:600 16px/1 Arial,sans-serif;user-select:none}
+.ao-tile.wall{background:linear-gradient(145deg,#292321,#100e0d);border-color:#171312;box-shadow:inset 0 0 7px #000}
+.ao-tile.floor{background:linear-gradient(145deg,#514235,#30261f);border-color:#66503a}
+.ao-tile.exit{background:radial-gradient(circle,#9b3024,#35100e);color:#ffe0aa;border-color:#c45c36;box-shadow:0 0 9px #a42b24}
+.ao-tile.player{background:radial-gradient(circle,#e5c28a,#80502b);color:#170d09;border:2px solid #f0c98c;box-shadow:0 0 12px #d28b43}
+.ao-tile.chest{color:#f2ce83;background:#49341c}
+.ao-grid-controls{display:flex;flex-direction:column;align-items:center;gap:5px;margin:12px auto}
+.ao-grid-controls>div{display:flex;gap:5px}
+.ao-grid-controls button{width:52px;height:44px;padding:4px;font-size:20px}
+@media(max-width:520px){.ao-grid-board{--tile:clamp(18px,5.6vw,29px);gap:1px;padding:5px}.ao-tile{font-size:13px}}
+
 </style>
 </head>
 <body>
@@ -183,7 +199,7 @@ footer{text-align:center;color:#71695f;font:10px Arial,sans-serif;padding:16px}
 </div>
 <div id="gameScreen" class="hidden">
  <nav class="tabs">
-  <button class="active" data-tab="hero">Герой</button><button data-tab="story">Мир</button><button data-tab="chronicle">Повесть</button><button data-tab="quests">Задания</button><button data-tab="bestiary">Бестиарий</button><button data-tab="alchemy">Алхимия</button><button data-tab="dungeons">Подземелья</button><button data-tab="hunt">Охота</button><button data-tab="frontier">Тайны</button><button data-tab="inventory">Сумка</button><button data-tab="skills">Навыки</button><button data-tab="factions">Фракции</button><button data-tab="journal">Журнал</button>
+  <button class="active" data-tab="hero">Герой</button><button data-tab="story">Мир</button><button data-tab="chronicle">Повесть</button><button data-tab="quests">Задания</button><button data-tab="bestiary">Бестиарий</button><button data-tab="alchemy">Алхимия</button><button data-tab="dungeons">Подземелья</button><button data-tab="hunt">Охота</button><button data-tab="frontier">Тайны</button><button data-tab="inventory">Сумка</button><button data-tab="skills">Навыки</button><button data-tab="factions">Фракции</button><button data-tab="journal">Журнал</button><button data-tab="grid">Клеточный путь</button>
  </nav>
  <section id="tab-hero">
   <div class="panel">
@@ -249,6 +265,19 @@ footer{text-align:center;color:#71695f;font:10px Arial,sans-serif;padding:16px}
   <div class="panel chronicle-header"><div class="kicker">Летопись пепельных земель · интерактивная повесть</div><h2>Эхо забвения</h2><p class="muted">Читай фрагмент, исследуй место, разговаривай, принимай решения и сражайся. Следующая часть откроется после твоего действия.</p><div class="chronicle-progress"><span id="chronicleProgress"></span></div><div class="row between small"><span id="chronicleChapterLabel">Глава I · Гронк</span><span id="chronicleProgressLabel">Не начато</span></div></div>
   <div class="panel" id="chroniclePanel"><div id="chronicleContent"></div></div>
   <div class="panel"><h2>Следы твоих решений</h2><div id="chronicleConsequences" class="small muted">Пока никаких следов не оставлено.</div></div>
+ </section>
+ 
+ <section id="tab-grid" class="hidden">
+  <div class="panel">
+   <div class="kicker">Случайное подземелье</div><h2>Клеточный путь</h2>
+   <p>Каждый уровень создаётся заново. Перемещайся по одной клетке за ход: WASD или стрелками. Стены непроходимы. Найди выход, отмеченный красным знаком.</p>
+   <div class="ao-grid-status"><span>Уровень: <b id="aoGridLevel">1</b></span><span>Ход: <b id="aoGridTurn">0</b></span><span>Координаты: <b id="aoGridPos">2, 2</b></span></div>
+   <div id="aoGridBoard" class="ao-grid-board" role="grid" aria-label="Случайно сгенерированная карта"></div>
+   <div class="ao-grid-controls"><button type="button" data-move="up">↑</button><div><button type="button" data-move="left">←</button><button type="button" data-move="down">↓</button><button type="button" data-move="right">→</button></div></div>
+   <p id="aoGridMessage" class="small" aria-live="polite">Исследуй коридоры и найди выход.</p>
+   <div class="row"><button class="action" id="aoGridNew">Сгенерировать новый уровень</button><button id="aoGridReset">Вернуться к началу</button></div>
+   <p class="small">Управление клавиатурой работает, когда открыт этот раздел. На телефоне используй экранные стрелки.</p>
+  </div>
  </section>
 </div>
 <footer>ПЕПЕЛЬНАЯ КЛЯТВА · одиночная текстовая RPG · прогресс сохраняется на устройстве</footer>
@@ -2156,7 +2185,7 @@ function resolveDungeonEvent(id,choice){
  s.room++;closeInteraction();render();showDungeonRoom(d);
 }
 
-function showTab(tab){$$('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['hero','story','chronicle','quests','bestiary','alchemy','dungeons','hunt','frontier','inventory','skills','factions','journal'].forEach(t=>$('#tab-'+t).classList.toggle('hidden',t!==tab));if(tab==='chronicle')renderChronicle();if(tab==='alchemy')renderAlchemy();if(tab==='dungeons')renderDungeons();if(tab==='hunt')renderHunt();if(tab==='frontier'){renderFrontier();renderWorldState();}}
+function showTab(tab){$$('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['hero','story','chronicle','quests','bestiary','alchemy','dungeons','hunt','frontier','inventory','skills','factions','journal','grid'].forEach(t=>$('#tab-'+t).classList.toggle('hidden',t!==tab));if(tab==='chronicle')renderChronicle();if(tab==='alchemy')renderAlchemy();if(tab==='dungeons')renderDungeons();if(tab==='hunt')renderHunt();if(tab==='frontier'){renderFrontier();renderWorldState();}}
 const BESTIARY = [{"name":"Пепельный мертвец","area":"Низина","difficulty":"Низкая","weakness":"Огонь","resistance":"Пепел","loot":"Железный обломок, кость зверя","hp":25,"damage":"8"},{"name":"Одичавший дозорный","area":"Тракт","difficulty":"Низкая","weakness":"Проклятие","resistance":"Физический урон","loot":"Железный обломок","hp":28,"damage":"7"},{"name":"Вурдалак-падальщик","area":"Руины","difficulty":"Средняя","weakness":"Огонь","resistance":"Кровотечение","loot":"Кость зверя, железный обломок","hp":38,"damage":"12"},{"name":"Сторож каравана","area":"Тракт","difficulty":"Средняя","weakness":"Уговоры / обход","resistance":"Физический урон","loot":"Железный обломок","hp":34,"damage":"8"},{"name":"Зовун, подражатель голосов","area":"Колодец","difficulty":"Средняя","weakness":"Воля / огонь","resistance":"Проклятие","loot":"Жила призрака","hp":42,"damage":"10"},{"name":"Страж под часовней","area":"Часовня","difficulty":"Средняя","weakness":"Пепельный знак","resistance":"Физический урон","loot":"Железный обломок, кость зверя","hp":46,"damage":"13"},{"name":"Мольница, вдова колокольной тени","area":"Часовня","difficulty":"Средняя","weakness":"Огонь","resistance":"Проклятие","loot":"Жила призрака","hp":54,"damage":"11"},{"name":"Слухач, пожиратель слов","area":"Дом первых имён","difficulty":"Средняя","weakness":"Воля / огонь","resistance":"Проклятие","loot":"Жила призрака","hp":58,"damage":"12"},{"name":"Шептун сада, хранитель первого крика","area":"Сад","difficulty":"Средняя","weakness":"Огонь","resistance":"Страх","loot":"Кость зверя, кристалл угольного сердца","hp":62,"damage":"12"},{"name":"Корнеед, пожиратель последнего имени","area":"Сад","difficulty":"Средняя","weakness":"Огонь","resistance":"Физический урон","loot":"Кость зверя, кристалл угольного сердца","hp":66,"damage":"13"},{"name":"Сторож колодца, носитель чужого эха","area":"Колодец","difficulty":"Средняя","weakness":"Воля / огонь","resistance":"Проклятие","loot":"Жила призрака","hp":68,"damage":"13"},{"name":"Глотницы, пожиратели дыхания","area":"Подземелье","difficulty":"Высокая","weakness":"Огонь","resistance":"Яд","loot":"Кость зверя, жила призрака","hp":70,"damage":"14"},{"name":"Терен, корневой охотник","area":"Остров / корни","difficulty":"Высокая","weakness":"Пепельный знак","resistance":"Проклятие","loot":"Жила призрака, кость зверя","hp":74,"damage":"14"},{"name":"Одичавший святой соляной часовни","area":"Соляная часовня","difficulty":"Высокая","weakness":"Огонь","resistance":"Физический урон","loot":"Кристалл угольного сердца","hp":76,"damage":"14"},{"name":"Колокольные слепни, пожиратели звука","area":"Колокольня","difficulty":"Высокая","weakness":"Огонь","resistance":"Звук / оглушение","loot":"Жила призрака","hp":82,"damage":"15"},{"name":"Пусторожденники, сшитые из пуповинных нитей","area":"Ясли","difficulty":"Высокая","weakness":"Огонь","resistance":"Кровотечение","loot":"Кость зверя, жила призрака","hp":88,"damage":"15"},{"name":"Писарь пустых имён","area":"Архив","difficulty":"Высокая","weakness":"Воля / пепельный знак","resistance":"Проклятие","loot":"Кристалл угольного сердца","hp":88,"damage":"15"},{"name":"Мелла, Лавочник без лица","area":"Рынок","difficulty":"Высокая","weakness":"Воля / огонь","resistance":"Проклятие","loot":"Жила призрака, кристалл","hp":94,"damage":"16"},{"name":"Матерь Подмолвия","area":"Подмолвие","difficulty":"Очень высокая","weakness":"Огонь / пепельный знак","resistance":"Проклятие","loot":"Кристалл угольного сердца","hp":122,"damage":"17"},{"name":"Веза, Акушерка без лица","area":"Дом родов","difficulty":"Очень высокая","weakness":"Воля / огонь","resistance":"Страх","loot":"Жила призрака, кристалл","hp":146,"damage":"18"},{"name":"Йован, Звонарь без костей","area":"Колокольня","difficulty":"Очень высокая","weakness":"Пепельный знак","resistance":"Огонь","loot":"Кристалл угольного сердца","hp":156,"damage":"18"},{"name":"Судья без ушей, хор обвинителей","area":"Палата последнего слуха","difficulty":"Босс","weakness":"Три свидетеля / особый приём","resistance":"Проклятие","loot":"Кристалл угольного сердца","hp":188,"damage":"20"},{"name":"Хранитель Чёрных ворот","area":"Чёрные ворота","difficulty":"Босс","weakness":"Контратаки / особый приём","resistance":"Огонь","loot":"Чёрное железо, реликвии Хранителя","hp":180,"damage":"—"}];
 
 function markEnemyEncounter(name,won){
@@ -2391,5 +2420,58 @@ let saved=null;try{saved=localStorage.getItem('ashen_oath_save')}catch(e){}if(sa
  ['ash_bloom','bitterleaf','mist_mushroom','ghoul_tear','root_resin','whisper_dust','moli_heart','smoke_salt','healing_draught','stamina_draught','antidote','fire_elixir','curse_elixir','fire_oil','hunter_poison','smoke_bomb','essence_tonic','beast_balm'].forEach(k=>{if(typeof game.inventory[k]!=='number')game.inventory[k]=0;});
  game.alchemyBuffs=game.alchemyBuffs||{fireTurns:0,curseTurns:0,smokeTurns:0,fireHits:0,poisonHits:0};game.dungeons=game.dungeons||{};game.ngPlus=game.ngPlus||0;game.hunt=game.hunt||{bounties:{},trials:{},relics:[]};game.activeRelic=game.activeRelic||null;game.frontier=game.frontier||{visited:{},events:{},secrets:{},bosses:{}};game.equipment=game.equipment||{};['cloak','gloves','shield','ring','amulet'].forEach(k=>{if(!(k in game.equipment))game.equipment[k]=null;});game.flags=game.flags||{};if(game.flags.shrine&&!((game.inventory.second_breath_ring||0)>0)&&!Object.values(game.equipment||{}).includes('second_breath_ring'))game.inventory.second_breath_ring=1;if(game.bosses?.gatekeeper&&!((game.inventory.first_name_needle||0)>0)&&!Object.values(game.equipment||{}).includes('first_name_needle'))game.inventory.first_name_needle=1;game.skillPoints=game.skillPoints||0;game.skills=game.skills||{heavy_hand:0,iron_skin:0,deep_reserve:0};game.equipment=game.equipment||{weapon:'starter',armor:'starter_armor',ring:null,amulet:null};game.weaponLevel=game.weaponLevel||0;game.armorLevel=game.armorLevel||0;game.maxEss=game.maxEss||99;game.deathCache=game.deathCache||null;game.factions=game.factions||{ash:0,wardens:0,choir:0};game.bosses=game.bosses||{gatekeeper:false};game.dialogues=game.dialogues||{hunter:0,smith:0,hermit:0};game.inventory=game.inventory||{ember_vial:2,bandage:2,iron_scrap:0};game.maxEss=game.maxEss||99;game.skillPoints=game.skillPoints||0;game.skills=game.skills||{heavy_hand:0,iron_skin:0,deep_reserve:0};game.equipment=game.equipment||{weapon:'starter',armor:'starter_armor',ring:null,amulet:null};game.weaponLevel=game.weaponLevel||0;game.armorLevel=game.armorLevel||0;game.deathCache=game.deathCache||null;game.factions=game.factions||{ash:0,wardens:0,choir:0};game.bosses=game.bosses||{gatekeeper:false};game.dialogues=game.dialogues||{hunter:0,smith:0,hermit:0};initChronicle();$('#createScreen').classList.add('hidden');$('#gameScreen').classList.remove('hidden');$('#areaTitle').textContent=game.area?'Чёрные ворота':'Пепельная низина';$('#areaText').textContent=game.area?'Каменные створки раскрыты лишь наполовину. За ними тянется дорога к крепости.':'Серая равнина, где ветер гонит пепел по костям древних великанов. Вдали стоит часовня с разбитым колоколом.';render();showTab('hero')}catch(e){localStorage.removeItem('ashen_oath_save')}}
 </script>
-<script src="ui-redesign.js"></script>
+<script src="ui-redesign.js">
+/* Procedural grid levels and one-tile-per-turn movement */
+(function(){
+ const W=15,H=11,STORE='ashen_oath_grid_v1',byId=id=>document.getElementById(id);
+ let state={level:1,turn:0,x:1,y:1,map:[],message:'Исследуй коридоры и найди выход.'};
+ function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}}
+ function generate(increment){
+  if(increment)state.level++;
+  const map=Array.from({length:H},()=>Array(W).fill('#')),dirs=[[0,-2],[2,0],[0,2],[-2,0]],stack=[[1,1]];
+  map[1][1]='.';
+  while(stack.length){
+   const [x,y]=stack[stack.length-1],opts=dirs.map(([dx,dy])=>[x+dx,y+dy,dx,dy]).filter(([nx,ny])=>nx>0&&ny>0&&nx<W-1&&ny<H-1&&map[ny][nx]==='#');
+   if(!opts.length){stack.pop();continue;}
+   const [nx,ny,dx,dy]=opts[Math.floor(Math.random()*opts.length)];
+   map[y+dy/2][x+dx/2]='.';map[ny][nx]='.';stack.push([nx,ny]);
+  }
+  for(let i=0;i<7;i++){const x=1+Math.floor(Math.random()*(W-2)),y=1+Math.floor(Math.random()*(H-2));if(map[y][x]==='#'&&dirs.some(([dx,dy])=>map[y+dy/2]?.[x+dx/2]==='.'))map[y][x]='.';}
+  state.map=map;state.x=1;state.y=1;map[H-2][W-2]='E';
+  let candidates=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(map[y][x]==='.'&&(x!==1||y!==1))candidates.push([x,y]);
+  for(let i=0;i<Math.min(3,Math.floor(candidates.length/12));i++){const k=Math.floor(Math.random()*candidates.length),[x,y]=candidates.splice(k,1)[0];map[y][x]='C';}
+  state.turn=0;state.message='Новый уровень сгенерирован. Найди выход.';save();draw();
+ }
+ function draw(){
+  const board=byId('aoGridBoard');if(!board)return;board.innerHTML='';
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+   const cell=document.createElement('div'),v=state.map[y][x];cell.className='ao-tile '+(v==='#'?'wall':v==='E'?'exit':v==='C'?'chest':'floor');cell.setAttribute('role','gridcell');
+   if(x===state.x&&y===state.y){cell.className='ao-tile player';cell.textContent='Я';cell.setAttribute('aria-label','Персонаж');}
+   else if(v==='E')cell.textContent='✦';else if(v==='C')cell.textContent='▣';
+   board.appendChild(cell);
+  }
+  byId('aoGridLevel').textContent=state.level;byId('aoGridTurn').textContent=state.turn;byId('aoGridPos').textContent=(state.x+1)+', '+(state.y+1);byId('aoGridMessage').textContent=state.message;
+ }
+ function move(dx,dy){
+  const nx=state.x+dx,ny=state.y+dy;
+  if(nx<0||ny<0||nx>=W||ny>=H||state.map[ny][nx]==='#'){state.message='Путь преграждает каменная стена.';draw();return;}
+  state.x=nx;state.y=ny;state.turn++;
+  if(state.map[ny][nx]==='C'){state.map[ny][nx]='.';state.message='Ты нашёл тайник среди обломков.';}
+  else if(state.map[ny][nx]==='E'){state.message='Выход найден. Следующий уровень создаётся…';draw();save();setTimeout(()=>generate(true),650);return;}
+  else state.message='Ты перемещаешься на одну клетку.';
+  save();draw();
+ }
+ const keys={ArrowUp:[0,-1],w:[0,-1],W:[0,-1],ArrowDown:[0,1],s:[0,1],S:[0,1],ArrowLeft:[-1,0],a:[-1,0],A:[-1,0],ArrowRight:[1,0],d:[1,0],D:[1,0]};
+ document.addEventListener('keydown',e=>{const section=byId('tab-grid');if(!section||section.classList.contains('hidden')||!keys[e.key])return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;e.preventDefault();move(...keys[e.key]);});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-move]');if(!b)return;const d={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[b.dataset.move];if(d)move(...d);});
+ function init(){
+  byId('aoGridNew')?.addEventListener('click',()=>generate(true));byId('aoGridReset')?.addEventListener('click',()=>generate(false));
+  try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s&&Array.isArray(s.map)&&s.map.length===H)state=s;else generate(false);}catch(e){generate(false);}
+  draw();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ window.addEventListener('beforeunload',save);
+})();
+
+</script>
 </body></html>
