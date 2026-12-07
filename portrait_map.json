@@ -1,0 +1,212 @@
+[
+  {
+    "id": "yaren_kern",
+    "file": "assets/portraits/yaren_kern.png",
+    "name": "Ярен Керн",
+    "description": "Главный герой повести; выживший, несущий на себе следы чужой памяти.",
+    "role": "Главный персонаж"
+  },
+  {
+    "id": "deira",
+    "file": "assets/portraits/deira.png",
+    "name": "Дейра",
+    "description": "Воительница отряда; пережила собственную вину и последствия решений Палаты.",
+    "role": "Спутница"
+  },
+  {
+    "id": "brock",
+    "file": "assets/portraits/brock.png",
+    "name": "Брок",
+    "description": "Крупный воин; прямой, жестокий в бою и не свободный от тяжёлого прошлого.",
+    "role": "Спутник"
+  },
+  {
+    "id": "toma",
+    "file": "assets/portraits/toma.png",
+    "name": "Тома",
+    "description": "Юный спутник, ведущий записи и связанный с тайной Дома первых имён.",
+    "role": "Спутник"
+  },
+  {
+    "id": "mirta",
+    "file": "assets/portraits/mirta.png",
+    "name": "Староста Мирта",
+    "description": "Пожилая староста Гронка, пытающаяся удержать деревню от распада.",
+    "role": "Жительница Гронка"
+  },
+  {
+    "id": "antonina",
+    "file": "assets/portraits/antonina.png",
+    "name": "Антонина",
+    "description": "Утопленница из старого колодца; её голос может привязаться к Ярену.",
+    "role": "Призрак"
+  },
+  {
+    "id": "ishen",
+    "file": "assets/portraits/ishen.png",
+    "name": "Ишен",
+    "description": "Бывший палач Палаты; знает имена чудовищ и устройство культа.",
+    "role": "Союзник / свидетель"
+  },
+  {
+    "id": "teren",
+    "file": "assets/portraits/teren.png",
+    "name": "Терен",
+    "description": "Охотник, чьё тело и память изменены железным знаком.",
+    "role": "Охотник"
+  },
+  {
+    "id": "godric",
+    "file": "assets/portraits/godric.png",
+    "name": "Годрик",
+    "description": "Кузнец у Чёрных ворот; принимает железо и монеты.",
+    "role": "NPC"
+  },
+  {
+    "id": "corga",
+    "file": "assets/portraits/corga.png",
+    "name": "Корга",
+    "description": "Хранительница колоколов и могил; мать, потерявшая сына.",
+    "role": "Жительница Глухой Ямы"
+  },
+  {
+    "id": "siver",
+    "file": "assets/portraits/siver.png",
+    "name": "Сивер",
+    "description": "Караванщик, торговавший чужими воспоминаниями и детскими голосами.",
+    "role": "Торговец"
+  },
+  {
+    "id": "odhran",
+    "file": "assets/portraits/odhran.png",
+    "name": "Одран",
+    "description": "Доктор из Серебряного Брода; торгует лекарствами и чужой памятью.",
+    "role": "Доктор"
+  },
+  {
+    "id": "nera",
+    "file": "assets/portraits/nera.png",
+    "name": "Нера",
+    "description": "Девочка без тени; сама выбирает, каким именем жить.",
+    "role": "Ребёнок / свидетель"
+  },
+  {
+    "id": "anka",
+    "file": "assets/portraits/anka.png",
+    "name": "Анка",
+    "description": "Старуха из Веретена, укрывшая девочку и пережившая исчезновение внучки.",
+    "role": "Жительница Веретена"
+  },
+  {
+    "id": "letta",
+    "file": "assets/portraits/letta.png",
+    "name": "Летта",
+    "description": "Хранительница архива Дома первых имён.",
+    "role": "Архивариус"
+  },
+  {
+    "id": "veza",
+    "file": "assets/portraits/veza.png",
+    "name": "Веза",
+    "description": "Старшая повивальная сестра, отдавшая своё первое имя.",
+    "role": "Акушерка без лица"
+  },
+  {
+    "id": "rema",
+    "file": "assets/portraits/rema.png",
+    "name": "Рем",
+    "description": "Служитель часовни, знающий соляные печати и язык колокола.",
+    "role": "Служитель часовни"
+  },
+  {
+    "id": "yovan",
+    "file": "assets/portraits/yovan.png",
+    "name": "Йован",
+    "description": "Последний звонарь старой башни; его тело стало частью колокольного механизма.",
+    "role": "Звонарь"
+  },
+  {
+    "id": "siver_guard",
+    "file": "assets/portraits/siver_guard.png",
+    "name": "Караульный Сивера",
+    "description": "Один из людей, охранявших караван в Гронке.",
+    "role": "Второстепенный NPC"
+  },
+  {
+    "id": "wounded_hunter",
+    "file": "assets/portraits/wounded_hunter.png",
+    "name": "Раненый охотник",
+    "description": "Собеседник у Чёрных ворот, знающий местные тропы.",
+    "role": "Второстепенный NPC"
+  },
+  {
+    "id": "hermit",
+    "file": "assets/portraits/hermit.png",
+    "name": "Отшельник у алтаря",
+    "description": "Слышит голоса в огне и предлагает запретные знания.",
+    "role": "Второстепенный NPC"
+  },
+  {
+    "id": "gatekeeper",
+    "file": "assets/portraits/gatekeeper.png",
+    "name": "Хранитель Чёрных ворот",
+    "description": "Босс у ворот; преграждает путь к крепости.",
+    "role": "Босс"
+  },
+  {
+    "id": "zhovun",
+    "file": "assets/portraits/zhovun.png",
+    "name": "Зовун",
+    "description": "Падальщик памяти, подражающий голосу последнего любимого.",
+    "role": "Чудовище"
+  },
+  {
+    "id": "hearer",
+    "file": "assets/portraits/hearer.png",
+    "name": "Слухач",
+    "description": "Существо, которое крадёт слова ещё до того, как они произнесены.",
+    "role": "Чудовище"
+  },
+  {
+    "id": "empty_names_scribe",
+    "file": "assets/portraits/empty_names_scribe.png",
+    "name": "Писарь пустых имён",
+    "description": "Существо, превращающее чужие имена в собственную кожу.",
+    "role": "Главный противник"
+  },
+  {
+    "id": "matriarch",
+    "file": "assets/portraits/matriarch.png",
+    "name": "Матерь Подмолвия",
+    "description": "Существо из водорослей, волос и голосовых связок с серебряной маской.",
+    "role": "Главный противник"
+  },
+  {
+    "id": "first_unborn",
+    "file": "assets/portraits/first_unborn.png",
+    "name": "Тихий Первый",
+    "description": "Сущность, запертая под озером; её природа остаётся неясной.",
+    "role": "Нечто древнее"
+  },
+  {
+    "id": "mella",
+    "file": "assets/portraits/mella.png",
+    "name": "Мелла, Лавочник без лица",
+    "description": "Торговец на рынке отрезанных дней в Палате последнего слуха.",
+    "role": "Торговец"
+  },
+  {
+    "id": "judge_without_ears",
+    "file": "assets/portraits/judge_without_ears.png",
+    "name": "Судья без ушей",
+    "description": "Судья Палаты, выносящий приговоры тем, кто ещё помнит.",
+    "role": "Главный противник"
+  },
+  {
+    "id": "bell_gadfly",
+    "file": "assets/portraits/bell_gadfly.png",
+    "name": "Колокольные слепни",
+    "description": "Стая существ, питающихся речью и звуками.",
+    "role": "Чудовища"
+  }
+]
